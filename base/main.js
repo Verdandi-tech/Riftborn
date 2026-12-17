@@ -2,7 +2,7 @@
 import { supabase } from './supabase.js';
 import { entrar, cadastrar, sair, sessaoAtual } from './auth.js';
 import { mostrarTela, toast, traduzirErro } from './util.js';
-import { iniciarCriacao } from '../criacao/criacao.js';
+import { iniciarCriacao } from '../despertar/despertar.js';
 import { carregarProgresso } from '../xp_levelup/progresso.js';
 
 async function rotear() {
