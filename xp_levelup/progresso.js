@@ -1,7 +1,7 @@
 // xp_levelup/progresso.js — mostra nível, rank, barra de XP e avisa quando sobe de nível.
 import { supabase } from '../base/supabase.js';
 import { toast } from '../base/util.js';
-import { RARIDADES } from '../criacao/criacao.js';
+import { RARIDADES } from '../despertar/despertar.js';
 
 let ultimoNivel = null;
 let ultimoRank = null;
