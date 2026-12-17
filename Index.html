@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portais — Despertos</title>
+  <link rel="stylesheet" href="base/base.css">
+  <link rel="stylesheet" href="criacao/criacao.css">
+  <link rel="stylesheet" href="xp_levelup/progresso.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- LOGIN / CADASTRO -->
+    <section id="tela-auth" class="tela" hidden>
+      <h1>Portais</h1>
+      <p class="sub">Entre para se tornar um Desperto.</p>
+      <form id="form-auth" class="card">
+        <input id="auth-email" type="email" placeholder="E-mail" autocomplete="email" required>
+        <input id="auth-senha" type="password" placeholder="Senha (mín. 6 caracteres)" autocomplete="current-password" minlength="6" required>
+        <button type="submit" class="btn">Entrar</button>
+        <button type="button" id="btn-cadastrar" class="btn btn-sec">Criar conta</button>
+      </form>
+    </section>
+
+    <!-- TELA DE CRIAÇÃO -->
+    <section id="tela-criacao" class="tela" hidden>
+      <h1>O Despertar</h1>
+      <p class="sub">Escolha sua classe. Depois, um talento despertará em você.</p>
+
+      <div id="lista-classes" class="grid-classes"></div>
+
+      <div id="detalhe-classe" class="card detalhe" hidden>
+        <h2 id="det-nome"></h2>
+        <p id="det-papel" class="sub"></p>
+        <p><strong>Atributo principal:</strong> <span id="det-atributo"></span></p>
+        <p><strong>Habilidade inicial:</strong> <span id="det-habilidade"></span></p>
+        <div id="det-stats" class="stats"></div>
+        <div id="det-exclusivas" hidden>
+          <h3>Ações exclusivas</h3>
+          <ul id="det-exclusivas-lista"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <label for="nome-cacador">Nome do Caçador</label>
+        <input id="nome-cacador" type="text" maxlength="20" placeholder="3 a 20 caracteres" autocomplete="off">
+        <button id="btn-despertar" class="btn" disabled>Despertar</button>
+      </div>
+
+      <div id="modal-talento" class="modal" hidden>
+        <div class="modal-box">
+          <p class="sub">Seu talento está despertando...</p>
+          <div id="talento-rolando" class="talento-rolando">???</div>
+          <div id="talento-resultado" hidden>
+            <span id="talento-raridade" class="raridade"></span>
+            <h2 id="talento-nome"></h2>
+            <p id="talento-desc"></p>
+            <button id="btn-entrar-jogo" class="btn">Entrar no jogo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA DO JOGO (por enquanto, só o perfil e a barra de XP) -->
+    <section id="tela-jogo" class="tela" hidden>
+      <div class="card cacador">
+        <div class="topo">
+          <span id="rank-badge" class="rank-badge" data-rank="F">F</span>
+          <div>
+            <h2 id="cacador-nome"></h2>
+            <p id="cacador-classe" class="sub"></p>
+          </div>
+        </div>
+
+        <div class="nivel-linha">
+          <strong>Nível <span id="cacador-nivel">1</span></strong>
+          <span id="cacador-xp-texto" class="sub"></span>
+        </div>
+        <div class="barra"><div id="barra-xp" class="barra-fill"></div></div>
+
+        <div class="infos">
+          <div><span class="sub">Ouro</span><strong id="cacador-ouro">0</strong></div>
+          <div><span class="sub">Pontos livres</span><strong id="cacador-pontos">0</strong></div>
+        </div>
+
+        <div class="talento-card">
+          <span id="cacador-talento-raridade" class="raridade"></span>
+          <strong id="cacador-talento-nome"></strong>
+          <p id="cacador-talento-desc" class="sub"></p>
+        </div>
+
+        <div class="acoes">
+          <button id="btn-atualizar" class="btn btn-sec">Atualizar</button>
+          <button id="btn-sair" class="btn btn-sec">Sair</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script type="module" src="base/main.js"></script>
+</body>
+</html>
