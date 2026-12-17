@@ -1,0 +1,19 @@
+/* atributos/atributos.css */
+.atributos-topo { display: flex; justify-content: space-between; align-items: center; }
+.atributos-pontos { font-size: .85rem; color: var(--sub); }
+.atributos-pontos.tem-pontos { color: #fde68a; font-weight: 700; }
+
+.atributos-lista { display: flex; flex-direction: column; gap: 8px; }
+.atributo-linha {
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+  background: #0e1220; border-radius: 10px;
+}
+.atributo-nome { flex: 1; }
+.atributo-valor { font-size: 1.1rem; min-width: 28px; text-align: right; }
+.atributo-bonus { color: #22c55e; font-size: .8rem; }
+.atributo-botoes { display: flex; gap: 6px; margin-left: 6px; }
+.btn-mini {
+  min-width: 38px; padding: 6px 8px; border-radius: 8px; border: 0;
+  background: var(--destaque); color: #fff; font-weight: 700; cursor: pointer;
+}
+.btn-mini:disabled { opacity: .3; cursor: not-allowed; }
