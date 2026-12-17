@@ -1,0 +1,25 @@
+/* criacao/criacao.css */
+.grid-classes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+.classe-card {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px;
+  background: var(--card); border: 1px solid var(--borda); border-radius: 12px; color: var(--texto); cursor: pointer; transition: .15s;
+}
+.classe-card:hover { border-color: var(--destaque); }
+.classe-card.ativa { border-color: var(--destaque); box-shadow: 0 0 0 2px var(--destaque) inset; background: #1a2040; }
+.classe-icone { font-size: 1.8rem; }
+.classe-nome { font-size: .85rem; font-weight: 600; }
+
+.detalhe p { margin: 2px 0; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.stat { display: flex; flex-direction: column; align-items: center; background: #0e1220; border-radius: 8px; padding: 8px 4px; font-size: .8rem; }
+.stat strong { font-size: 1.05rem; }
+#det-exclusivas-lista { margin: 4px 0 0; padding-left: 18px; font-size: .88rem; color: var(--sub); }
+
+.modal { position: fixed; inset: 0; background: rgba(5, 6, 12, .92); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+.modal-box { background: var(--card); border: 1px solid var(--borda); border-radius: 16px; padding: 28px 22px; text-align: center; width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.talento-rolando { font-size: 2rem; font-weight: 800; min-height: 56px; letter-spacing: 2px; }
+#talento-resultado { display: flex; flex-direction: column; gap: 10px; align-items: center; animation: surgir .5s ease; }
+#talento-resultado .raridade { align-self: center; }
+@keyframes surgir { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
+
+@media (max-width: 480px) { .stats { grid-template-columns: repeat(3, 1fr); } }
