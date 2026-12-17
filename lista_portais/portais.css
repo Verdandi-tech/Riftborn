@@ -1,0 +1,44 @@
+/* lista_portais/portais.css */
+#toast { z-index: 100; }
+
+.portais-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.portais-topo .btn { padding: 8px 12px; font-size: .9rem; }
+.portais-lista { display: flex; flex-direction: column; gap: 10px; }
+
+.portal-card {
+  display: flex; align-items: center; gap: 12px; padding: 12px;
+  background: #0e1220; border: 1px solid var(--borda); border-radius: 12px;
+}
+.portal-card.encerrado { opacity: .45; }
+
+.portal-rank {
+  width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; border: 2px solid #6b7280; color: #9ca3af;
+}
+.portal-rank[data-rank="E"]  { border-color: #22c55e; color: #22c55e; }
+.portal-rank[data-rank="D"]  { border-color: #14b8a6; color: #14b8a6; }
+.portal-rank[data-rank="C"]  { border-color: #3b82f6; color: #3b82f6; }
+.portal-rank[data-rank="B"]  { border-color: #8b5cf6; color: #8b5cf6; }
+.portal-rank[data-rank="A"]  { border-color: #ec4899; color: #ec4899; }
+.portal-rank[data-rank="S+"] { border-color: #f59e0b; color: #f59e0b; box-shadow: 0 0 12px #f59e0b66; }
+
+.portal-info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.portal-info .sub { margin: 0; font-size: .8rem; }
+
+.portal-lado { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.portal-tempo { font-size: .8rem; color: var(--sub); font-variant-numeric: tabular-nums; }
+.portal-lado .btn { padding: 8px 14px; font-size: .9rem; }
+
+.portal-modal {
+  position: fixed; inset: 0; background: rgba(5, 6, 12, .92); z-index: 60;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.portal-modal-box {
+  background: var(--card); border: 1px solid var(--borda); border-radius: 16px;
+  padding: 24px 20px; width: 100%; max-width: 380px; text-align: center;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.portal-ganhos { font-size: 1.2rem; font-weight: 700; display: flex; flex-direction: column; gap: 4px; }
+.portal-ganhos .sub { font-size: .8rem; font-weight: 400; }
+.portal-destaque { margin: 0; font-weight: 700; color: #fde68a; }
