@@ -1,0 +1,28 @@
+/* xp_levelup/progresso.css */
+.cacador .topo { display: flex; gap: 14px; align-items: center; }
+.rank-badge {
+  width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1.2rem; background: #2a2f45; border: 2px solid #4b5372; flex-shrink: 0;
+}
+.rank-badge[data-rank="F"] { border-color: #6b7280; }
+.rank-badge[data-rank="E"] { border-color: #22c55e; color: #22c55e; }
+.rank-badge[data-rank="D"] { border-color: #14b8a6; color: #14b8a6; }
+.rank-badge[data-rank="C"] { border-color: #3b82f6; color: #3b82f6; }
+.rank-badge[data-rank="B"] { border-color: #8b5cf6; color: #8b5cf6; }
+.rank-badge[data-rank="A"] { border-color: #ec4899; color: #ec4899; }
+.rank-badge[data-rank="S"] { border-color: #f59e0b; color: #f59e0b; box-shadow: 0 0 12px #f59e0b66; }
+.rank-badge[data-rank="Santo"] { border-color: #fde68a; color: #fde68a; font-size: .8rem; box-shadow: 0 0 14px #fde68a66; }
+.rank-badge[data-rank="Herói"] { border-color: #ef4444; color: #ef4444; font-size: .85rem; box-shadow: 0 0 16px #ef444488; }
+
+.nivel-linha { display: flex; justify-content: space-between; align-items: baseline; }
+.barra { height: 14px; background: #0e1220; border-radius: 999px; overflow: hidden; border: 1px solid var(--borda); }
+.barra-fill { height: 100%; width: 0; background: linear-gradient(90deg, #6c7bff, #a855f7); transition: width .6s ease; }
+
+.infos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.infos div { background: #0e1220; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; }
+.infos strong { font-size: 1.15rem; }
+
+.talento-card { background: #0e1220; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.talento-card p { margin: 0; }
+.acoes { display: flex; gap: 10px; }
+.acoes .btn { flex: 1; }
