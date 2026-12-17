@@ -4,19 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portais — Despertos</title>
-  <script>
-  function mostrarErro(txt) {
-    document.body.style.cssText = 'background:#111;color:#ff8a8a;font-family:monospace;padding:16px;white-space:pre-wrap';
-    document.body.textContent += '\nERRO: ' + txt + '\n';
-  }
-  window.addEventListener('error', function (e) {
-    var alvo = e.target && (e.target.src || e.target.href);
-    mostrarErro(alvo ? 'não carregou: ' + alvo : e.message);
-  }, true);
-  window.addEventListener('unhandledrejection', function (e) {
-    mostrarErro(String((e.reason && e.reason.message) || e.reason));
-  });
-  </script>
   <link rel="stylesheet" href="base/base.css">
   <link rel="stylesheet" href="despertar/despertar.css">
   <link rel="stylesheet" href="xp_levelup/progresso.css">
