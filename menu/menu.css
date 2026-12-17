@@ -1,0 +1,29 @@
+/* menu/menu.css — cada aba mostra só as suas seções */
+#tela-jogo .atributos-secao,
+#tela-jogo .portais-secao,
+#tela-jogo .aba-mercado,
+#tela-jogo .aba-ranking { display: none; }
+
+#tela-jogo[data-aba="perfil"]  .atributos-secao,
+#tela-jogo[data-aba="portais"] .portais-secao,
+#tela-jogo[data-aba="mercado"] .aba-mercado,
+#tela-jogo[data-aba="ranking"] .aba-ranking { display: flex; }
+
+#tela-jogo:not([data-aba="perfil"]) .cacador { display: none; }
+
+#app { padding-bottom: 96px; }
+
+.menu-inferior {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex; justify-content: space-around;
+  background: #0e1220; border-top: 1px solid var(--borda);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+}
+.menu-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: transparent; border: 0; color: var(--sub); padding: 6px 0; cursor: pointer;
+}
+.menu-icone { font-size: 1.4rem; }
+.menu-nome { font-size: .72rem; font-weight: 600; }
+.menu-item.ativo { color: var(--texto); }
+.menu-item.ativo .menu-icone { filter: drop-shadow(0 0 6px var(--destaque)); }
