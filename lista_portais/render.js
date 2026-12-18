@@ -2,6 +2,8 @@
 import { el } from '../base/util.js';
 import { restante, formatar } from './tempo.js';
 
+const COR = { comum: '#9ca3af', raro: '#3b82f6', epico: '#a855f7', lendario: '#f59e0b', mitico: '#ef4444' };
+
 export function renderLista(lista, portais, aoEntrar) {
   lista.replaceChildren();
 
@@ -64,6 +66,21 @@ export function mostrarResultado(r) {
   }
   linhas.append(el('div', '', `+${Number(r.ouro || 0).toLocaleString('pt-BR')} ouro`));
   caixa.append(linhas);
+
+  if (r.itens && r.itens.length) {
+    const bloco = el('div', 'portal-ganhos');
+    bloco.append(el('div', 'sub', 'Itens obtidos'));
+    r.itens.forEach((i) => {
+      const linha = el('div', '', i.qty > 1 ? `${i.name} x${i.qty}` : i.name);
+      linha.style.color = COR[i.rarity] || COR.comum;
+      linha.style.fontSize = '1rem';
+      bloco.append(linha);
+    });
+    caixa.append(bloco);
+  }
+  if (r.perdidos > 0) {
+    caixa.append(el('p', 'sub', `${r.perdidos} item(ns) perdido(s): mochila cheia.`));
+  }
 
   if (xp.niveis_ganhos > 0) {
     caixa.append(el('p', 'portal-destaque', `⬆️ Level up! Agora você é nível ${xp.nivel_novo} (+${xp.pontos_ganhos} pontos)`));
