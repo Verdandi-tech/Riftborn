@@ -1,0 +1,24 @@
+/* inventario/inventario.css */
+.inventario-conteudo { display: flex; flex-direction: column; gap: 10px; }
+.inventario-conteudo h3 { margin: 8px 0 0; font-size: 1rem; color: var(--sub); }
+
+.slots { display: flex; flex-direction: column; gap: 6px; }
+.slot-linha { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #0e1220; border-radius: 10px; }
+.slot-rotulo { width: 82px; font-size: .8rem; color: var(--sub); flex-shrink: 0; }
+.slot-item { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.slot-item .sub, .item-card .sub { margin: 0; font-size: .78rem; }
+.slot-vazio { margin: 0; }
+
+.mochila-lista { display: flex; flex-direction: column; gap: 8px; }
+.item-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: #0e1220; border: 1px solid var(--borda); border-radius: 10px; }
+.item-topo { display: flex; justify-content: space-between; align-items: center; }
+.item-qtd { font-size: .8rem; color: var(--sub); }
+.item-resumo { font-size: .82rem; }
+.item-acoes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+
+.btn-mini {
+  padding: 6px 10px; border-radius: 8px; border: 0; cursor: pointer;
+  background: var(--destaque); color: #fff; font-weight: 700; font-size: .8rem;
+}
+.btn-mini.btn-claro { background: transparent; border: 1px solid var(--borda); color: var(--texto); }
+.btn-mini:disabled { opacity: .3; cursor: not-allowed; }
