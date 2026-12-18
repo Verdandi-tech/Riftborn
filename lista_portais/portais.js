@@ -1,9 +1,9 @@
 // lista_portais/portais.js — arquivo principal da tela de portais.
-// Ele se liga sozinho à tela do jogo: aparece quando o jogador está logado e com personagem.
+// "Entrar" agora começa a luta dentro do portal (pasta combate).
 import { el, toast, traduzirErro } from '../base/util.js';
-import { carregarProgresso } from '../xp_levelup/progresso.js';
-import { buscarPortais, limpar } from './api.js';
-import { renderLista, atualizarTempos, mostrarResultado } from './render.js';
+import { iniciarCombate } from '../combate/combate.js';
+import { buscarPortais } from './api.js';
+import { renderLista, atualizarTempos } from './render.js';
 
 // carrega o CSS desta pasta sozinho
 const css = document.createElement('link');
@@ -48,11 +48,9 @@ async function carregar() {
 
 async function entrar(portal, botao) {
   botao.disabled = true;
-  botao.textContent = 'Limpando...';
+  botao.textContent = 'Entrando...';
   try {
-    const resultado = await limpar(portal.id);
-    mostrarResultado(resultado);
-    await carregarProgresso(); // atualiza nível, XP, ouro e rank no perfil
+    await iniciarCombate(portal.id);
   } catch (e) {
     toast(traduzirErro(e), 'erro');
   }
@@ -75,6 +73,8 @@ function parar() {
   timerTempo = null;
   timerBusca = null;
 }
+
+document.addEventListener('combate-fim', carregar);
 
 const tela = document.getElementById('tela-jogo');
 if (tela) {
