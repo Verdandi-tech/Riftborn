@@ -1,0 +1,38 @@
+/* mercado/mercado.css */
+/* esconde o aviso "em breve" que o menu cria; a seção real tem a classe mercado-secao */
+#tela-jogo .aba-mercado:not(.mercado-secao) { display: none !important; }
+
+.mercado-topo { display: flex; justify-content: space-between; align-items: center; }
+.mercado-ouro { font-weight: 700; color: #fde68a; }
+
+.mercado-abas { display: flex; gap: 8px; }
+.btn-aba {
+  flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--borda);
+  background: transparent; color: var(--sub); font-weight: 600; cursor: pointer;
+}
+.btn-aba.ativa { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+
+.mercado-corpo { display: flex; flex-direction: column; gap: 10px; }
+.mercado-corpo h3 { margin: 8px 0 0; font-size: 1rem; color: var(--sub); }
+.mercado-lista { display: flex; flex-direction: column; gap: 8px; }
+.mercado-vantagem { margin: 0; color: #fde68a; font-weight: 700; font-size: .9rem; }
+.mercado-preco { font-weight: 700; margin-right: auto; align-self: center; }
+.mercado-preco s { margin-left: 4px; font-weight: 400; }
+
+.mercado-form { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: #0e1220; border-radius: 10px; }
+.mercado-form h3 { margin: 0; }
+.mercado-form .sub { margin: 0; font-size: .8rem; }
+.mercado-form select, .mercado-form input {
+  width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--borda);
+  background: var(--card); color: var(--texto); font-size: 1rem;
+}
+
+/* mesmos cartões da aba Inventário, caso essa pasta ainda não tenha sido carregada */
+.item-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: #0e1220; border: 1px solid var(--borda); border-radius: 10px; }
+.item-card .sub { margin: 0; font-size: .78rem; }
+.item-topo { display: flex; justify-content: space-between; align-items: center; }
+.item-qtd { font-size: .8rem; color: var(--sub); }
+.item-resumo { font-size: .82rem; }
+.item-acoes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; align-items: center; }
+.btn-mini { padding: 6px 10px; border-radius: 8px; border: 0; cursor: pointer; background: var(--destaque); color: #fff; font-weight: 700; font-size: .8rem; }
+.btn-mini.btn-claro { background: transparent; border: 1px solid var(--borda); color: var(--texto); }
