@@ -1,10 +1,11 @@
 // menu/menu.js — barra de menu fixa embaixo da tela e troca de abas.
-// Abas: Perfil (personagem + atributos), Portais, Mercado, Ranking.
+// Abas: Perfil, Portais, Inventário, Mercado, Ranking.
 import { el } from '../base/util.js';
 
 const ABAS = [
   ['perfil', '👤', 'Perfil'],
   ['portais', '🌀', 'Portais'],
+  ['inventario', '🎒', 'Inventário'],
   ['mercado', '💰', 'Mercado'],
   ['ranking', '🏆', 'Ranking'],
 ];
